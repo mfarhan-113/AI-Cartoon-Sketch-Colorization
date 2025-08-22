@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FYP Frontend</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* Global Styles */
+        body {
+            margin: 0;
+            font-family: 'Roboto', sans-serif;
+            background: #f3f4f6;
+            color: #333;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #4A90E2;
+            color: white;
+            padding: 1rem 2rem;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            margin-left: 1rem;
+            font-weight: bold;
+        }
+
+        .navbar a:hover {
+            text-decoration: underline;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #4A90E2;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+        }
+
+        input {
+            margin-bottom: 1rem;
+            padding: 0.8rem;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #4A90E2;
+            box-shadow: 0 0 3px #4A90E2;
+        }
+
+        button {
+            padding: 0.8rem;
+            font-size: 1rem;
+            color: white;
+            background: #4A90E2;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #357ABD;
+        }
+
+        .link {
+            text-align: center;
+            margin-top: 1rem;
+        }
+
+        .link a {
+            color: #4A90E2;
+            text-decoration: none;
+        }
+
+        .link a:hover {
+            text-decoration: underline;
+        }
+
+        .landing-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            text-align: center;
+            background: linear-gradient(to bottom right, #4A90E2, #72C3FC);
+            color: white;
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <div class="navbar">
+        <div class="logo">Cartoon Sketch Colorization</div>
+        <div>
+            <a href="#" onclick="redirectToSignup()">Sign Up</a>
+            <a href="#" onclick="redirectToSignin()">Sign In</a>
+        </div>
+    </div>
+
+    <!-- Landing Page -->
+    <div class="landing-container" id="landing">
+        <h1>Welcome to Cartoon Sketch Colorization</h1>
+        <button onclick="redirectToSignup()">Get Started</button>
+    </div>
+
+    <!-- Signup Page -->
+    <div class="container hidden" id="signup">
+        <h1>Sign Up</h1>
+        <form id="signupForm">
+            <label for="username">Username</label>
+            <input type="text" id="username" placeholder="Enter your username" required>
+
+            <label for="email">Email</label>
+            <input type="email" id="email" placeholder="Enter your email" required>
+
+            <label for="password">Password</label>
+            <input type="password" id="password" placeholder="Enter your password" required>
+
+            <button type="submit">Sign Up</button>
+        </form>
+        <div class="link">
+            <p>Already have an account? <a href="#" onclick="redirectToSignin()">Sign In</a></p>
+        </div>
+    </div>
+
+    <!-- Signin Page -->
+    <div class="container hidden" id="signin">
+        <h1>Sign In</h1>
+        <form id="signinForm">
+            <label for="signinEmail">Email</label>
+            <input type="email" id="signinEmail" placeholder="Enter your email" required>
+
+            <label for="signinPassword">Password</label>
+            <input type="password" id="signinPassword" placeholder="Enter your password" required>
+
+            <button type="submit">Sign In</button>
+        </form>
+        <div class="link">
+            <p>Don't have an account? <a href="#" onclick="redirectToSignup()">Sign Up</a></p>
+        </div>
+    </div>
+
+    <script>
+        const redirectToSignup = () => {
+            document.getElementById('signup').classList.remove('hidden');
+            document.getElementById('signin').classList.add('hidden');
+            document.getElementById('landing').classList.add('hidden');
+        };
+
+        const redirectToSignin = () => {
+            document.getElementById('signin').classList.remove('hidden');
+            document.getElementById('signup').classList.add('hidden');
+            document.getElementById('landing').classList.add('hidden');
+        };
+
+        const showLanding = () => {
+            document.getElementById('landing').classList.remove('hidden');
+            document.getElementById('signup').classList.add('hidden');
+            document.getElementById('signin').classList.add('hidden');
+        };
+
+        document.getElementById('signupForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Signed up successfully!');
+            redirectToSignin();
+        });
+
+        document.getElementById('signinForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Signed in successfully!');
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyc
+*.pyo
+*.pyd
+*.so
+*.egg-info/
+.mypy_cache/
+.pytest_cache/
+.ipynb_checkpoints/
+.env
+.env.*
+*.env
+
+# Virtual environments
+venv/
+.venv/
+ENV/
+.env/
+
+# Node/React
+frontend/node_modules/
+frontend/build/
+frontend/.env
+
+# OS/Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Data/Artifacts
+archive/
+backend/uploads/
+backend/generated_images/
+/path/to/output/
+*.zip
+*.tar
+*.tar.gz
+
+# Hugging Face & cache
+.cache/
+.huggingface/
+
+# Logs
+logs/
+*.log

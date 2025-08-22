@@ -1,0 +1,34 @@
+# Core FastAPI
+fastapi==0.104.1
+uvicorn[standard]==0.24.0
+python-multipart==0.0.6
+
+# Image processing
+pillow==10.1.0
+opencv-python-headless==4.8.1.78
+numpy==1.26.2
+
+# PyTorch CPU
+--index-url https://download.pytorch.org/whl/cpu
+torch==2.1.1+cpu
+torchvision==0.16.1+cpu
+torchaudio==2.1.1+cpu
+
+# ML Libraries
+transformers==4.36.2
+diffusers==0.26.3
+accelerate==0.27.2
+safetensors==0.4.0
+clip @ git+https://github.com/openai/CLIP.git
+
+# Database
+sqlalchemy==2.0.23
+python-dotenv==1.0.0
+pydantic==2.5.2
+
+# Development
+tqdm==4.66.1
+pytest==7.4.3
+black==23.11.0
+isort==5.12.0
+mypy==1.7.1
